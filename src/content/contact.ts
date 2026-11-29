@@ -1,7 +1,8 @@
 /**
  * Única fuente de datos de contacto (I2, D9). Footer y formulario leen de aquí.
  * El teléfono de España, el correo y los perfiles sociales los facilitó el cliente el
- * 25/11/2026. El teléfono de Argentina y el dominio siguen pendientes (B-01, B-02).
+ * 25/11/2026. El teléfono de Argentina sigue pendiente (B-01); el dominio se ha retirado
+ * de la superficie pública por decisión del cliente (B-02).
  */
 
 export interface PendingContactField {
@@ -32,7 +33,6 @@ export const CONTACT = {
     value: 'optimvs.cp@gmail.com',
     href: 'mailto:optimvs.cp@gmail.com',
   } satisfies ContactChannel,
-  domain: { label: 'Dominio', debtId: 'B-02' } satisfies PendingContactField,
   socials: {
     label: 'Redes',
     links: [

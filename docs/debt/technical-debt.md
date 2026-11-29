@@ -48,7 +48,7 @@ Bloqueos y decisiones editoriales que el cliente aún no ha cerrado (perfil §7 
 | Id | Pendiente | Afecta a | Estado |
 |----|-----------|----------|--------|
 | B-01 | Teléfono de Argentina: el de España ya está publicado (`+34 698 900 559`); falta confirmar el argentino. El texto y la cabecera del dossier se contradecían | doc 06, doc 07 | parcial |
-| B-02 | Dominio definitivo: el correo ya es `optimvs.cp@gmail.com`; el dominio de producción sigue provisional | doc 06, doc 07 | parcial |
+| B-02 | Dominio definitivo: el correo ya es `optimvs.cp@gmail.com`; el dominio no se publica y se retiró el marcador del footer | doc 06, doc 07 | parcial |
 | B-03 | Mapa de proyección 2050: en el PDF es byte-idéntico al de «actualidad». v1 dibuja un estado derivado (Ártico y EE.UU. en high) marcado como proyección; falta el mapa real del cliente | doc 02 §12.2 | abierto |
 | B-04 | Logotipo vectorial editable (SVG/AI/EPS) y versiones en negativo y monocromo. Los PNG derivados ya se integran en cabecera, favicon, OG y schema; el SVG recibido envuelve un PNG | doc 00 | parcial |
 | B-05 | Datos registrales de la sociedad española y de la argentina. Sin ellos las tres páginas legales quedan con marcadores y `noindex` | doc 06 §12.2, doc 07 §12.2 | abierto |

@@ -55,7 +55,7 @@ describe('ContactScene', () => {
     for (const trigger of ScrollTrigger.getAll()) trigger.kill();
   });
 
-  it('FRM-19 · publica el teléfono y el correo reales, y deja Argentina y dominio pendientes', () => {
+  it('FRM-19 · publica el teléfono y el correo reales, y deja Argentina pendiente', () => {
     const { container } = renderScene();
     expect(screen.getByText(CONTACT_SCENE.title)).toBeInTheDocument();
     expect(screen.getByText(CONTACT_SCENE.subtitle)).toBeInTheDocument();
@@ -69,12 +69,12 @@ describe('ContactScene', () => {
     expect(block).toHaveTextContent(CONTACT.argentinaPhone.label);
     expect(block).toHaveTextContent(CONTACT.email.label);
     expect(block).toHaveTextContent(CONTACT.email.value);
-    expect(block).toHaveTextContent(CONTACT.domain.label);
     expect(block).toHaveTextContent(PENDING_LABEL);
-    expect(block?.querySelectorAll('[data-pending]')).toHaveLength(2);
+    expect(block?.querySelectorAll('[data-pending]')).toHaveLength(1);
     expect(block?.querySelector(`a[href="${CONTACT.spainPhone.href}"]`)).not.toBeNull();
     expect(block?.querySelector(`a[href="${CONTACT.email.href}"]`)).not.toBeNull();
     expect(block).not.toHaveTextContent('+54');
+    expect(block).not.toHaveTextContent('Dominio');
     expect(container).not.toHaveTextContent('optimvs.cp.com');
     expect(container).not.toHaveTextContent(/\+54\s*\d/);
   });

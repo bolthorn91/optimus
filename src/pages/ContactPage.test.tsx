@@ -112,13 +112,14 @@ describe('ContactPage', () => {
     expect(container.querySelector('[data-track-position="header"]')).toBeNull();
   });
 
-  it('publica el teléfono y el correo, y mantiene Argentina y dominio pendientes', () => {
+  it('publica el teléfono y el correo, y mantiene Argentina pendiente', () => {
     const { container } = renderPage();
     const details = container.querySelector('[data-contact-details]');
     expect(details).toHaveTextContent(CONTACT.spainPhone.value);
     expect(details).toHaveTextContent(CONTACT.email.value);
     expect(details).toHaveTextContent(PENDING_LABEL);
-    expect(details?.querySelectorAll('[data-pending]')).toHaveLength(2);
+    expect(details?.querySelectorAll('[data-pending]')).toHaveLength(1);
+    expect(details).not.toHaveTextContent('Dominio');
   });
 
   it('axe sin violaciones bloqueantes', async () => {

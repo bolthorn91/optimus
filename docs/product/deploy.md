@@ -83,9 +83,9 @@ Render → *Deploys* → despliegue anterior → **Rollback**. Alternativa: reve
 
 ## 6. Límites conocidos antes de un lanzamiento público
 
-- **Datos del cliente**: quedan pendientes el teléfono de Argentina (B-01), el dominio (B-02),
-  los datos registrales (B-05), el importe mínimo (E-05) y el registro (REG-06). El teléfono de
-  España, el correo, el retrato del fundador y los perfiles sociales ya están publicados.
+- **Datos del cliente**: quedan pendientes el teléfono de Argentina (B-01), los datos registrales
+  (B-05), el importe mínimo (E-05) y el registro (REG-06). El teléfono de España, el correo, el
+  retrato del fundador y los perfiles sociales ya están publicados; el dominio no se publica.
   No se inventan.
 - **Legal**: las tres páginas legales están en `noindex` hasta cerrar B-05 y LEGAL-07; el
   consentimiento RGPD no tiene registro server-side (RGPD-CONSENT) y el antispam es solo de
