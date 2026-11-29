@@ -1,6 +1,5 @@
 import { actRoute, adjacentActs } from '@/app/routes';
 import { Disclosure } from '@/components/Disclosure';
-import { PendingValue } from '@/components/PendingValue';
 import { ACT7_DETAIL, ACT7_PROPERTY_BODY, ACT7_SECURITIES_BODY } from '@/content/acts/act-7';
 import { ACT_DETAILS, actToc } from '@/content/acts/catalog';
 import { DetailLayout } from '@/pages/DetailLayout';
@@ -160,9 +159,6 @@ export function Act7DetailPage() {
               <li key={name}>{name}</li>
             ))}
           </ul>
-          <p className="act7-organisms__pending">
-            <PendingValue debtId={ACT67.alliedPending.debtId} label={ACT67.alliedPending.label} />
-          </p>
         </section>
 
         <Glossary />

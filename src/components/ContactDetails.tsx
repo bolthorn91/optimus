@@ -8,16 +8,27 @@ export function ContactDetails() {
     <address data-contact-details>
       <p>{CONTACT.confidential}</p>
       <p>
-        <PendingValue debtId={CONTACT.spainPhone.debtId} label={CONTACT.spainPhone.label} />
+        {CONTACT.spainPhone.label}: <a href={CONTACT.spainPhone.href}>{CONTACT.spainPhone.value}</a>
       </p>
       <p>
         <PendingValue debtId={CONTACT.argentinaPhone.debtId} label={CONTACT.argentinaPhone.label} />
       </p>
       <p>
-        <PendingValue debtId={CONTACT.email.debtId} label={CONTACT.email.label} />
+        {CONTACT.email.label}: <a href={CONTACT.email.href}>{CONTACT.email.value}</a>
       </p>
       <p>
         <PendingValue debtId={CONTACT.domain.debtId} label={CONTACT.domain.label} />
+      </p>
+      <p className="contact-details__socials">
+        {CONTACT.socials.label}:{' '}
+        {CONTACT.socials.links.map((link, index) => (
+          <span key={link.href}>
+            {index > 0 ? ' · ' : null}
+            <a data-social href={link.href} rel="noreferrer" target="_blank">
+              {link.label}
+            </a>
+          </span>
+        ))}
       </p>
     </address>
   );

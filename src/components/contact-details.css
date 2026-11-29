@@ -1,5 +1,15 @@
-[data-contact-details] {
-  display: grid;
-  gap: var(--space-2xs);
-  font-style: normal;
+.contact-details__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3xs);
+}
+
+[data-contact-details] a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+[data-contact-details] a:hover,
+[data-contact-details] a:focus-visible {
+  color: var(--color-gold-high);
 }

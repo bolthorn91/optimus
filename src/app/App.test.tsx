@@ -42,14 +42,18 @@ describe('shell', () => {
   });
 
   // FND-11
-  it('FND-11 · el footer usa PendingValue y no publica teléfonos', () => {
+  it('FND-11 · el footer publica el teléfono de España y el correo, y mantiene Argentina pendiente', () => {
     const { container } = render(<App />);
-    expect(container.textContent).toContain(PENDING_LABEL);
-    expect(container.textContent).toContain('Teléfono Argentina');
-    expect(container.textContent).not.toMatch(/\+34\s*\d/);
+    const footer = container.querySelector('footer');
+    expect(footer).not.toBeNull();
+    expect(footer).toHaveTextContent(CONTACT.spainPhone.value);
+    expect(footer).toHaveTextContent(CONTACT.email.value);
+    expect(footer).toHaveTextContent(CONTACT.argentinaPhone.label);
+    expect(footer).toHaveTextContent(PENDING_LABEL);
+    expect(footer?.querySelector(`a[href="${CONTACT.spainPhone.href}"]`)).not.toBeNull();
+    expect(footer?.querySelector(`a[href="${CONTACT.email.href}"]`)).not.toBeNull();
     expect(container.textContent).not.toMatch(/\+54\s*\d/);
     expect(container.textContent).not.toContain('optimvs.cp.com');
-    expect(container.querySelector('a[href^="tel:"]')).toBeNull();
   });
 
   it('FRM-22 · el footer muestra las dieciséis fuentes con Think Tanks corregido', () => {
@@ -65,19 +69,19 @@ describe('shell', () => {
     expect(container.textContent).not.toContain('Think Thanks');
   });
 
-  it('FRM-23 · el footer no renderiza iconos de red social sin destino', () => {
+  it('FRM-23 · el footer publica Instagram y YouTube con destino', () => {
     const { container } = render(<App />);
     const footer = container.querySelector('footer');
     expect(footer).not.toBeNull();
     expect(footer).toHaveTextContent(CONTACT.socials.label);
-    expect(footer).toHaveTextContent(PENDING_LABEL);
-    expect(footer?.querySelector('[data-social]')).toBeNull();
+    expect(footer?.querySelectorAll('[data-social]')).toHaveLength(CONTACT.socials.links.length);
+    for (const link of CONTACT.socials.links) {
+      expect(footer?.querySelector(`a[data-social][href="${link.href}"]`)).not.toBeNull();
+      expect(screen.getByRole('link', { name: link.label })).toHaveAttribute('href', link.href);
+    }
     expect(
-      footer?.querySelectorAll(
-        'a[href*="instagram"], a[href*="tiktok"], a[href*="facebook"], a[href*="linkedin"]',
-      ),
+      footer?.querySelectorAll('a[href*="tiktok"], a[href*="facebook"], a[href*="linkedin"]'),
     ).toHaveLength(0);
-    expect(screen.queryByRole('link', { name: /instagram|tiktok|facebook|linkedin/i })).toBeNull();
   });
 
   it('muestra el CTA canónico y la navegación principal', () => {

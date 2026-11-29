@@ -47,20 +47,20 @@ Bloqueos y decisiones editoriales que el cliente aún no ha cerrado (perfil §7 
 
 | Id | Pendiente | Afecta a | Estado |
 |----|-----------|----------|--------|
-| B-01 | Teléfonos de España y Argentina: el texto y la cabecera del dossier se contradicen, y los argentinos son placeholders | doc 06, doc 07 | abierto |
-| B-02 | Dominio y correo definitivos: `optimvs.cp.com` parece provisional | doc 06, doc 07 | abierto |
+| B-01 | Teléfono de Argentina: el de España ya está publicado (`+34 698 900 559`); falta confirmar el argentino. El texto y la cabecera del dossier se contradecían | doc 06, doc 07 | parcial |
+| B-02 | Dominio definitivo: el correo ya es `optimvs.cp@gmail.com`; el dominio de producción sigue provisional | doc 06, doc 07 | parcial |
 | B-03 | Mapa de proyección 2050: en el PDF es byte-idéntico al de «actualidad». v1 dibuja un estado derivado (Ártico y EE.UU. en high) marcado como proyección; falta el mapa real del cliente | doc 02 §12.2 | abierto |
 | B-04 | Logotipo vectorial editable (SVG/AI/EPS) y versiones en negativo y monocromo. Los PNG derivados ya se integran en cabecera, favicon, OG y schema; el SVG recibido envuelve un PNG | doc 00 | parcial |
 | B-05 | Datos registrales de la sociedad española y de la argentina. Sin ellos las tres páginas legales quedan con marcadores y `noindex` | doc 06 §12.2, doc 07 §12.2 | abierto |
-| B-06 | Retrato profesional de Carlos Carbajal | doc 06 | abierto |
-| B-07 | URLs de los perfiles de Instagram, TikTok, Facebook y LinkedIn | doc 06 | abierto |
+| B-06 | Retrato profesional de Carlos Carbajal: recibido y publicado en `/nosotros` | doc 06 | cerrado |
+| B-07 | Perfiles sociales: Instagram y YouTube publicados en el footer y en el schema. No hay TikTok, Facebook ni LinkedIn | doc 06 | cerrado |
 | PROY-01 | Condiciones económicas de las promociones (inversión inicial, retorno estimado y plazo). Nombre, ubicación, tipo, descripción, datos técnicos e imágenes ya están publicados; el PDF no incluye las condiciones y se comparten en la sesión privada | doc 00 · home · `/proyectos` | abierto |
 | E-02 | Redacción correcta de la frase incompleta en la conclusión del acto III. Se reproduce literal por I1; falta una conjunción o un verbo | doc 03 §12.3 | abierto |
 | E-05 | Importe mínimo de inversión, o explicación de cómo se determina | doc 05, doc 06 | abierto |
 | E-07 | Decisión sobre el apartado de modificación climática: se reproduce literal por I1. Cliente: mantener con fuente, reformular o suprimir | doc 02 §12.3 | abierto |
 | E-08 | Tiempo verbal de las normas europeas aún en tramitación (Chat Control, Euro Digital). Reproducido literal (I1); la corrección es decisión editorial del cliente | doc 01 §12.3 / `content/08-notas-editoriales.md` E-08 | abierto |
 | VIS-01 | El cliente pidió iconografía literal de amenaza (E2); v1 implementa la variante abstracta y cartográfica (E1). Falta confirmación del cliente | doc 01 §2.5 / §12.2 | abierto |
-| ALLY-06 | Nombre publicable de las entidades ALyC y ESI/agencia aliadas. Nombrarlas convertiría el acto VII en el mayor generador de confianza del sitio | doc 06 §12.5 / S6 | abierto |
+| ALLY-06 | Entidades aliadas: el cliente decidió retirar el marcador y no publicar entidades mientras no exista un acuerdo | doc 06 §12.5 / S6 | cerrado (retirado) |
 | REG-06 | El dossier invoca «la habilitación correspondiente» sin especificar cuál ni ante qué organismo. El sitio reproduce el literal y marca el registro como pendiente | doc 06 §12.6 / F5 | abierto |
 | MAP-LIC-02 | Verificar que la clasificación de riesgo por región no reproduce un producto con licencia de ACLED, Global Guardian o Crisis24. Los SVG se redibujaron desde cero (F1) | doc 02 §12.4 | abierto |
 | SAT-LIC-03 | La textura nocturna deriva de `p09-X36.png`, de estética compatible con *Earth at Night* de la NASA. Verificar procedencia y forma de atribución antes de publicar. Sin logotipo de la NASA (I6) | doc 03 §12.4 | abierto |

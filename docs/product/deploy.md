@@ -16,8 +16,8 @@ npm run build
 npm run build:budget
 ```
 
-Estado de referencia de esta tanda: 62 ficheros de test / 576 tests (573 pasan y 3 quedan
-omitidos mientras la cartera está en pausa), build ~6–8 s, 214,9 KB de primera carga (tope 250)
+Estado de referencia de esta tanda: 62 ficheros de test / 577 tests (574 pasan y 3 quedan
+omitidos mientras la cartera está en pausa), build ~6–8 s, 215,1 KB de primera carga (tope 250)
 y 252,7 KB de escena WebGL (tope 400).
 
 ## 2. Variables de build
@@ -83,8 +83,10 @@ Render → *Deploys* → despliegue anterior → **Rollback**. Alternativa: reve
 
 ## 6. Límites conocidos antes de un lanzamiento público
 
-- **Datos del cliente**: siguen los marcadores «Dato pendiente de confirmación» (B-01,
-  B-02, B-05, B-07, E-05, REG-06, ALLY-06 y el retrato B-06). No se inventan.
+- **Datos del cliente**: quedan pendientes el teléfono de Argentina (B-01), el dominio (B-02),
+  los datos registrales (B-05), el importe mínimo (E-05) y el registro (REG-06). El teléfono de
+  España, el correo, el retrato del fundador y los perfiles sociales ya están publicados.
+  No se inventan.
 - **Legal**: las tres páginas legales están en `noindex` hasta cerrar B-05 y LEGAL-07; el
   consentimiento RGPD no tiene registro server-side (RGPD-CONSENT) y el antispam es solo de
   cliente (ANTISPAM-06).
@@ -92,8 +94,8 @@ Render → *Deploys* → despliegue anterior → **Rollback**. Alternativa: reve
 - **SPA sin JS**: A11Y-00-SPA; si se exige contenido sin JavaScript o SEO de texto, hace
   falta prerenderizar.
 - **Assets**: los PNG de marca ya tienen alfa y se integran en cabecera, favicon, OG y schema;
-  el SVG recibido envuelve un PNG, así que sigue faltando un vector editable. Falta el retrato
-  del fundador (B-06).
+  el SVG recibido envuelve un PNG, así que sigue faltando un vector editable. El retrato del
+  fundador ya está recibido y publicado (B-06 cerrado).
 - **Responsive**: verificado sin scroll horizontal de 320 a 1440 px (TAB-08 cerrado).
 
 El detalle completo está en [`../debt/technical-debt.md`](../debt/technical-debt.md).

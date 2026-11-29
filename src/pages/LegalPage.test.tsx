@@ -70,8 +70,9 @@ describe('páginas legales, SEO y analítica', () => {
       for (const pattern of INVENTED_REGISTRY) {
         expect(published).not.toMatch(pattern);
       }
-      expect(container.textContent).not.toMatch(/\+34\s*\d{2}/);
-      expect(container.textContent).not.toMatch(/\+54\s*\d{2}/);
+      const legalMain = container.querySelector('main');
+      expect(legalMain?.textContent).not.toMatch(/\+34\s*\d{2}/);
+      expect(legalMain?.textContent).not.toMatch(/\+54\s*\d{2}/);
       unmount();
     }
   });
@@ -174,13 +175,17 @@ describe('páginas legales, SEO y analítica', () => {
     ).toBe(true);
   });
 
-  it('DET-14 · el JSON-LD de Organization omite telephone y sameAs', () => {
+  it('DET-14 · el JSON-LD de Organization publica teléfono, correo y redes', () => {
     render(<App />);
     const node = document.querySelector('script[data-org-schema]');
     expect(node).not.toBeNull();
     const schema = JSON.parse(node?.textContent ?? '{}') as Record<string, unknown>;
     expect(schema['@type']).toBe('Organization');
-    expect(schema).not.toHaveProperty('telephone');
-    expect(schema).not.toHaveProperty('sameAs');
+    expect(schema.telephone).toBe('+34698900559');
+    expect(schema.email).toBe('optimvs.cp@gmail.com');
+    expect(schema.sameAs).toEqual([
+      'https://www.instagram.com/optimvs.cp/',
+      'https://www.youtube.com/channel/UC-MqTbqO5QGrQK3YWyt-1tQ',
+    ]);
   });
 });

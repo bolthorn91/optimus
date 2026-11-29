@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { App } from '@/app/App';
 import { PENDING_LABEL } from '@/components/PendingValue';
+import { CONTACT } from '@/content/contact';
 import { formatCurrency } from '@/lib/format';
 import { ContactPage } from '@/pages/ContactPage';
 import { SCENARIO_LABELS } from '@/scenes/05-activos-simulador/content';
@@ -111,11 +112,13 @@ describe('ContactPage', () => {
     expect(container.querySelector('[data-track-position="header"]')).toBeNull();
   });
 
-  it('los datos de contacto siguen pendientes de confirmación', () => {
+  it('publica el teléfono y el correo, y mantiene Argentina y dominio pendientes', () => {
     const { container } = renderPage();
     const details = container.querySelector('[data-contact-details]');
+    expect(details).toHaveTextContent(CONTACT.spainPhone.value);
+    expect(details).toHaveTextContent(CONTACT.email.value);
     expect(details).toHaveTextContent(PENDING_LABEL);
-    expect(details?.querySelectorAll('[data-pending]')).toHaveLength(4);
+    expect(details?.querySelectorAll('[data-pending]')).toHaveLength(2);
   });
 
   it('axe sin violaciones bloqueantes', async () => {

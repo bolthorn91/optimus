@@ -87,9 +87,6 @@ export function Act67Scene() {
               <li key={name}>{name}</li>
             ))}
           </ul>
-          <p>
-            <PendingValue debtId={ACT67.alliedPending.debtId} label={ACT67.alliedPending.label} />
-          </p>
           <Glossary entries={ACT67.glossary} />
         </section>
       </div>

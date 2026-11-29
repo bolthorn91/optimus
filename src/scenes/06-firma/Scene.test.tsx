@@ -63,13 +63,14 @@ describe('Act67Scene', () => {
     for (const trigger of ScrollTrigger.getAll()) trigger.kill();
   });
 
-  it('FIR-03 · el retrato es un marcador con iniciales, sin imagen', () => {
+  it('FIR-03 · el retrato de Carlos se publica con texto alternativo', () => {
     const { container } = renderScene();
-    const portrait = screen.getByRole('img', { name: ACT67.copy.portraitPending });
-    expect(portrait).toHaveAttribute('data-portrait-pending');
-    expect(portrait).toHaveTextContent('CC');
-    expect(portrait.querySelector('img')).toBeNull();
-    expect(container.querySelector('[data-founder-card] img')).toBeNull();
+    const portrait = screen.getByRole('img', { name: ACT67.founder.portrait.alt });
+    expect(portrait).toHaveAttribute('src', ACT67.founder.portrait.src);
+    expect(portrait).toHaveAttribute('width', String(ACT67.founder.portrait.width));
+    expect(portrait).toHaveAttribute('height', String(ACT67.founder.portrait.height));
+    expect(container.querySelector('[data-portrait-pending]')).toBeNull();
+    expect(container.querySelector('[data-founder-card] img')).not.toBeNull();
   });
 
   it('FIR-04 · la nota de habilitación reproduce el literal y marca el registro', () => {
@@ -119,7 +120,7 @@ describe('Act67Scene', () => {
       expect(band).toHaveTextContent(name);
     }
     expect(container.querySelectorAll('[data-organisations] img')).toHaveLength(0);
-    expect(container.querySelectorAll('img')).toHaveLength(0);
+    expect(container.querySelectorAll('[data-founder-card] img')).toHaveLength(1);
   });
 
   it('FIR-09 · OPTIMVS deriva y no ejecuta ni custodia', () => {
@@ -174,13 +175,18 @@ describe('Act67Scene', () => {
     }
   });
 
-  it('no publica teléfonos, dominio, retrato de banco ni Think Thanks', () => {
+  it('no publica teléfonos, dominio ni Think Thanks', () => {
     const { container } = renderScene();
     expect(container).not.toHaveTextContent('+34');
     expect(container).not.toHaveTextContent('+54');
     expect(container).not.toHaveTextContent('optimvs.cp.com');
     expect(container).not.toHaveTextContent('Think Thanks');
-    expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('no publica entidades aliadas mientras no existan', () => {
+    const { container } = renderScene();
+    expect(container).not.toHaveTextContent('Entidades aliadas');
+    expect(container.querySelector('[data-debt-id="ALLY-06"]')).toBeNull();
   });
 
   it('el rango de inversor no incluye cifras', () => {

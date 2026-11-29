@@ -28,9 +28,9 @@ export const LEGAL_PRIVACY: LegalDocument = {
       id: 'categorias',
       heading: 'Categorías y destinatarios',
       paragraphs: [
-        'Categorías de datos, incluida la horquilla de capital si se recoge. Destinatarios y cesiones: las necesarias para atender la solicitud. Datos de contacto para ejercer los derechos: pendientes de confirmación.',
+        'Categorías de datos, incluida la horquilla de capital si se recoge. Destinatarios y cesiones: las necesarias para atender la solicitud.',
+        `Datos de contacto para ejercer los derechos: ${CONTACT.email.value}.`,
       ],
-      pending: [{ label: CONTACT.email.label, debtId: CONTACT.email.debtId }],
     },
     {
       id: 'transferencias',

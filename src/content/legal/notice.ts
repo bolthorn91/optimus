@@ -19,13 +19,13 @@ export const LEGAL_NOTICE: LegalDocument = {
       heading: 'Datos identificativos',
       paragraphs: [
         'Los datos registrales de la firma no están confirmados. Cada campo ausente se marca de forma visible; no se publica un CIF, una razón social ni un domicilio inventados.',
+        `Para cualquier comunicación relacionada con este aviso legal puede escribir a ${CONTACT.email.value}.`,
       ],
       pending: [
         { label: 'Denominación social completa (España)', debtId: CONTACT.registry.debtId },
         { label: 'CIF / NIF', debtId: CONTACT.registry.debtId },
         { label: 'Domicilio social', debtId: CONTACT.registry.debtId },
         { label: 'Datos de inscripción registral', debtId: CONTACT.registry.debtId },
-        { label: CONTACT.email.label, debtId: CONTACT.email.debtId },
         { label: 'Denominación y datos de la firma argentina', debtId: CONTACT.registry.debtId },
         { label: 'Habilitación / registro invocado en la sección VI', debtId: 'REG-06' },
       ],

@@ -88,31 +88,14 @@
   gap: var(--space-2xs);
 }
 
-[data-portrait-pending] {
-  display: grid;
-  place-items: center;
+.founder-portrait__image {
+  display: block;
   inline-size: 10rem;
   block-size: 12.5rem;
   border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--color-gold) 12%, transparent),
-      transparent 55%
-    ),
-    var(--color-navy-deep);
-  color: var(--color-ivory);
-  font-family: var(--font-display);
-  font-size: var(--text-h2);
-  letter-spacing: var(--tracking-caps);
-}
-
-.founder-portrait__caption {
-  margin: 0;
-  color: var(--color-gold-muted);
-  font-size: var(--text-note);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  background: var(--color-navy-deep);
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 .founder-copy {

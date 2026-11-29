@@ -171,9 +171,6 @@ export function Layout() {
           <div className="footer__col footer__meta">
             <h2>Firma</h2>
             <p>
-              <PendingValue debtId={CONTACT.socials.debtId} label={CONTACT.socials.label} />
-            </p>
-            <p>
               <PendingValue debtId={CONTACT.registry.debtId} label={CONTACT.registry.label} />
             </p>
           </div>

@@ -28,7 +28,12 @@ export interface Founder {
   role: string;
   bio: readonly [string, string, string];
   quote: string;
-  portraitPending: true;
+  portrait: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 export interface Act67Content {
@@ -49,10 +54,8 @@ export interface Act67Content {
   introducingBrokerNote: string;
   glossary: readonly GlossaryEntry[];
   organisations: readonly string[];
-  alliedPending: { label: string; debtId: string };
   copy: {
     founderHeading: string;
-    portraitPending: string;
     departmentsHeading: string;
     rangeHeading: string;
     organisationsLabel: string;
@@ -79,7 +82,12 @@ export const ACT67: Act67Content = {
       'Así nació OPTIMVS Capital Protegido, una empresa cuya misión es ofrecer a inversores de toda escala en diferentes niveles, españoles y resto de europeos, la posibilidad de resguardar su capital en un mercado en ascenso y en el centro de lo que él llama el nuevo Occidente.',
     ],
     quote: 'el nuevo Occidente',
-    portraitPending: true,
+    portrait: {
+      src: '/media/nosotros/carlos-carbajal.jpg',
+      alt: 'Carlos Carbajal, fundador de OPTIMVS Capital Protegido',
+      width: 687,
+      height: 1024,
+    },
   },
   differential:
     'A diferencia de los brokers o sociedades de valor convencionales, OPTIMVS Capital Protegido es una firma con una estructura simplificada de trato directo con el cliente y sin más intermediarios ni intervenciones que las entidades bancarias o financieras integradas en el marco legal y destinadas a la regulación y custodia de títulos, permitiendo que la trazabilidad de las inversiones sea claramente visible en tiempo real.',
@@ -197,10 +205,8 @@ export const ACT67: Act67Content = {
     },
   ],
   organisations: ['CNMV', 'CNV', 'AEAT', 'ARCA', 'ALyC', 'Apostilla de La Haya'],
-  alliedPending: { label: 'Entidades aliadas', debtId: 'ALLY-06' },
   copy: {
     founderHeading: 'Carlos Carbajal, fundador',
-    portraitPending: 'Retrato pendiente',
     departmentsHeading: 'Cómo le acompañamos',
     rangeHeading: 'Inversores de toda escala',
     organisationsLabel: 'Organismos y marcos',
