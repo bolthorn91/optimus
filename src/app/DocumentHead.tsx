@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 
 import { homeRoute, routeByPath } from '@/app/routes';
 import { readEnv } from '@/lib/env';
+import { isPreviewRequested } from '@/lib/investmentPreview';
 import { metaFor } from '@/lib/meta';
 import { organizationSchema } from '@/lib/organization';
 
@@ -56,10 +57,11 @@ function upsertJsonLd(json: unknown): void {
 }
 
 export function DocumentHead() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
   useLayoutEffect(() => {
     const home = homeRoute();
+    const preview = isPreviewRequested(hash, search);
     const known =
       routeByPath(pathname) ??
       (pathname === '/recorrido'
@@ -78,7 +80,7 @@ export function DocumentHead() {
     const meta = metaFor(known ?? home, siteUrl());
     document.title = meta.title;
     upsertNamedMeta('description', meta.description);
-    upsertNamedMeta('robots', meta.robots);
+    upsertNamedMeta('robots', preview ? 'noindex, nofollow' : meta.robots);
     upsertCanonical(meta.canonical);
     upsertPropertyMeta('og:title', meta.title);
     upsertPropertyMeta('og:description', meta.description);
@@ -87,7 +89,7 @@ export function DocumentHead() {
     upsertPropertyMeta('og:type', 'website');
     upsertNamedMeta('twitter:image', meta.ogImage);
     upsertJsonLd(organizationSchema(siteUrl()));
-  }, [pathname]);
+  }, [pathname, search, hash]);
 
   return null;
 }

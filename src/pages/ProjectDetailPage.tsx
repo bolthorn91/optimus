@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 
+import { useInvestmentPreview } from '@/app/useInvestmentPreview';
 import { InvestmentSection } from '@/components/InvestmentSection';
 import { INVESTMENT_DETAILS_ENABLED, INVESTMENTS_BY_SLUG } from '@/content/investments';
 import { PROJECTS_COPY, PROJECT_STATUS_LABEL, projectBySlug } from '@/content/projects';
@@ -10,12 +11,13 @@ import { contactHref } from '@/scenes/05-activos-simulador/contactHref';
 import './project-detail.css';
 
 export function ProjectDetailPage({ slug }: { slug: string }) {
+  const { previewActive, exitPreview } = useInvestmentPreview();
   const project = projectBySlug(slug);
 
   if (!project) return <NotFoundPage />;
 
   const investment = INVESTMENTS_BY_SLUG[slug];
-  const showInvestment = INVESTMENT_DETAILS_ENABLED && investment !== undefined;
+  const showInvestment = investment !== undefined && (INVESTMENT_DETAILS_ENABLED || previewActive);
   const isUpcoming = project.status === 'coming-soon';
   const toc = [
     { id: 'resumen', label: 'El proyecto' },
@@ -74,7 +76,30 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           </dl>
         </section>
 
-        {showInvestment ? <InvestmentSection investment={investment} /> : null}
+        {showInvestment ? (
+          <>
+            {previewActive && !INVESTMENT_DETAILS_ENABLED ? (
+              <div className="investment-preview" data-investment-preview>
+                <div>
+                  <p className="investment-preview__label">Vista previa · no pública</p>
+                  <p className="investment-preview__copy">
+                    Esta sección todavía no se muestra al público. El acceso se mantiene mientras
+                    dure esta pestaña.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    exitPreview();
+                  }}
+                >
+                  Salir de la vista previa
+                </button>
+              </div>
+            ) : null}
+            <InvestmentSection investment={investment} />
+          </>
+        ) : null}
 
         {project.amenities.length > 0 ? (
           <section data-reveal="up" id="amenities">

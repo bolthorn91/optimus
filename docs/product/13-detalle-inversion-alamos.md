@@ -69,3 +69,30 @@ dormitorios). Es una expectativa, no una garantía; no se publica como rentabili
 
 Hasta que lleguen esos datos, la ficha muestra «Dato pendiente» en los campos afectados y no
 inventa ninguna cifra.
+
+## Vista previa privada por token
+
+La ficha sigue oculta al público (`INVESTMENT_DETAILS_ENABLED = false`). Para revisarla sin
+publicarla, el equipo puede abrir la ficha con un token en la URL:
+
+```text
+/proyectos/anelo#preview=<token>
+```
+
+- El repositorio solo guarda el SHA-256 del token en
+  `INVESTMENT_PREVIEW_TOKEN_SHA256` (`src/lib/investmentPreview.ts`); el token en claro se
+  comparte por un canal privado y no se versiona. También se acepta `?preview=<token>`, pero se
+  recomienda el hash porque no viaja al servidor.
+- Al validar el token, la vista previa se recuerda en `sessionStorage` durante esa pestaña; así
+  se puede navegar por las anclas (`#inversion`, etc.) sin perderla. Al cerrar la pestaña se
+  desactiva.
+- El aviso «Vista previa · no pública» permite pulsar **Salir de la vista previa**: borra la
+  sesión y quita el token de la URL.
+- Las URLs con `preview` se marcan `noindex, nofollow`.
+- Para **rotar o desactivar** el acceso global: generar un token nuevo, sustituir el hash en
+  `INVESTMENT_PREVIEW_TOKEN_SHA256` y desplegar; para desactivarlo del todo, dejar la constante
+  vacía (`''`) o poner `INVESTMENT_DETAILS_ENABLED = true` cuando la ficha sea pública.
+- **Límite:** es una comprobación de cliente sobre un sitio estático. El token no está en el
+  bundle, pero quien tenga el enlace puede abrirlo; sirve para previsualización y para no
+  indexar, no como autenticación fuerte.
+

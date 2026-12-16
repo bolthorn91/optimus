@@ -1,8 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { App } from '@/app/App';
+import { INVESTMENT_DETAILS_ENABLED } from '@/content/investments';
 import { PROJECTS_PUBLISHED } from '@/content/projects';
+import { INVESTMENT_PREVIEW_STORAGE_KEY } from '@/lib/investmentPreview';
 import { expectNoBlockingAxeViolations } from '@/test/axe';
 
 function renderAt(path: string) {
@@ -13,6 +15,7 @@ function renderAt(path: string) {
 describe('arquitectura comercial', () => {
   afterEach(() => {
     window.history.pushState({}, '', '/');
+    window.sessionStorage.clear();
   });
 
   it('la home deja el dossier fuera y conduce a la reserva', () => {
@@ -60,6 +63,32 @@ describe('arquitectura comercial', () => {
     expect(container.querySelector('[data-not-found]')).not.toBeNull();
     expect(container.textContent).not.toContain('Añelo');
     expect(container.querySelector('a[href^="/proyectos"]')).toBeNull();
+  });
+
+  it.skipIf(INVESTMENT_DETAILS_ENABLED)(
+    'la ficha económica solo se abre con la sesión de vista previa y se puede cerrar',
+    () => {
+      const publicRender = renderAt('/proyectos/anelo');
+      expect(publicRender.container.querySelector('[data-investment-detail]')).toBeNull();
+      publicRender.unmount();
+
+      window.sessionStorage.setItem(INVESTMENT_PREVIEW_STORAGE_KEY, '1');
+      const previewRender = renderAt('/proyectos/anelo');
+      expect(previewRender.container.querySelector('[data-investment-detail]')).not.toBeNull();
+      expect(screen.getByText('Vista previa · no pública')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Salir de la vista previa' }));
+      expect(previewRender.container.querySelector('[data-investment-detail]')).toBeNull();
+      expect(window.sessionStorage.getItem(INVESTMENT_PREVIEW_STORAGE_KEY)).toBeNull();
+    },
+  );
+
+  it('marca noindex las URLs con token de vista previa', () => {
+    renderAt('/proyectos/anelo#preview=token-de-prueba');
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex, nofollow',
+    );
   });
 
   it.skipIf(!PROJECTS_PUBLISHED)(

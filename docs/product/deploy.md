@@ -16,9 +16,10 @@ npm run build
 npm run build:budget
 ```
 
-Estado de referencia de esta tanda: 64 ficheros de test / 582 tests (todos pasan), build ~10 s,
-216,1 KB de primera carga (tope 250) y 252,7 KB de escena WebGL (tope 400). Sitemap: 20 URLs con
-la cartera reactivada.
+Estado de referencia de esta tanda: 65 ficheros de test / 587 tests (todos pasan), build ~9 s,
+218,2 KB de primera carga (tope 250) y 252,7 KB de escena WebGL (tope 400). Sitemap: 20 URLs con
+la cartera reactivada. La vista previa privada del detalle de inversión se valida con
+`#preview=<token>` (hash SHA-256 en `src/lib/investmentPreview.ts`).
 
 ## 2. Variables de build
 
@@ -62,6 +63,8 @@ Si faltan las tres de EmailJS, el formulario muestra su estado «no configurado�
 ## 4. Comprobación post-deploy
 
 - `/` y `/nuestra-estrategia` responden 200.
+- `/proyectos/anelo` no muestra la ficha económica sin token; con `#preview=<token>` aparece el
+  aviso de vista previa y la sección. La URL con `preview` responde con `noindex, nofollow`.
 - Una ruta inexistente sirve la SPA (HTTP 200 y la página 404 del cliente).
 - `/sitemap.xml` existe y contiene **20 URLs** con la cartera reactivada (**15** si se vuelve a
   `PROJECTS_PUBLISHED = false`; las 3 legales en `noindex` quedan fuera).
