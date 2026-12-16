@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 
+import { InvestmentSection } from '@/components/InvestmentSection';
+import { INVESTMENT_DETAILS_ENABLED, INVESTMENTS_BY_SLUG } from '@/content/investments';
 import { PROJECTS_COPY, PROJECT_STATUS_LABEL, projectBySlug } from '@/content/projects';
 import { DetailLayout } from '@/pages/DetailLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
@@ -12,10 +14,13 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
 
   if (!project) return <NotFoundPage />;
 
+  const investment = INVESTMENTS_BY_SLUG[slug];
+  const showInvestment = INVESTMENT_DETAILS_ENABLED && investment !== undefined;
   const isUpcoming = project.status === 'coming-soon';
   const toc = [
     { id: 'resumen', label: 'El proyecto' },
     { id: 'ficha', label: 'Datos' },
+    ...(showInvestment ? [{ id: 'inversion', label: 'Inversión' }] : []),
     ...(project.amenities.length > 0 ? [{ id: 'amenities', label: 'Amenities' }] : []),
     { id: 'galeria', label: 'Galería' },
     { id: 'condiciones', label: 'Condiciones' },
@@ -68,6 +73,8 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
             ))}
           </dl>
         </section>
+
+        {showInvestment ? <InvestmentSection investment={investment} /> : null}
 
         {project.amenities.length > 0 ? (
           <section data-reveal="up" id="amenities">

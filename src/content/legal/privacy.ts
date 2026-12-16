@@ -29,6 +29,7 @@ export const LEGAL_PRIVACY: LegalDocument = {
       heading: 'Categorías y destinatarios',
       paragraphs: [
         'Categorías de datos, incluida la horquilla de capital si se recoge. Destinatarios y cesiones: las necesarias para atender la solicitud.',
+        'Medición: si acepta las cookies de analítica, Google Ireland Limited tratará datos de uso del sitio mediante Google Analytics 4, con posible transferencia internacional a Estados Unidos. Puede rechazarlas en el aviso de cookies.',
         `Datos de contacto para ejercer los derechos: ${CONTACT.email.value}.`,
       ],
     },

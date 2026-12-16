@@ -14,6 +14,8 @@ desarrolla en detalle, las páginas legales, y la capa de SEO del sitio.
 | **roadmap §2 fila 07** | Detalle y legales | Siete páginas de acto, tres de vehículo, tres legales, más metadatos, datos estructurados, sitemap y banner de cookies. |
 
 > **Actualización (2026-10-26):** los CTA de las páginas de detalle y de vehículo apuntan a `/contacto` (formulario propio), no al ancla `#contacto` de la home. El sitemap incluye 12 URLs: las 11 anteriores más `/contacto`; las 3 legales siguen en `noindex`.
+>
+> **Actualización (2026-12-16):** G5 queda revisado por decisión del cliente. Se instala Google Tag Manager (`GTM-W9XRL4ZB`) con Google Analytics 4 y Consent Mode denegado por defecto; el aviso de cookies permite aceptar o rechazar. Se mantiene la regla de SEO-06: ninguna cookie no esencial antes del consentimiento. La analítica propia de siete eventos sigue existiendo y empuja también a `dataLayer`.
 
 ---
 
@@ -98,7 +100,7 @@ desarrolla en detalle, las páginas legales, y la capa de SEO del sitio.
 | G2 | Open Graph | Imagen 1200×630 con el logotipo sobre navy `#102135`. Generada, no la del dossier. |
 | G3 | Datos estructurados | `Organization` con nombre, logotipo y las dos ubicaciones. **Sin `telephone` ni `sameAs`** mientras estén bloqueados (B-01, B-07): un dato estructurado falso es peor que ninguno. |
 | G4 | Sitemap y robots | `sitemap.xml` derivado del manifiesto de rutas, no escrito a mano. `robots.txt` permitiendo la indexación. |
-| G5 | Analítica | Solución **sin cookies** y respetuosa con la privacidad. Además de simplificar el cumplimiento, es coherente con un sitio cuyo argumentario critica la vigilancia digital. |
+| G5 | Analítica | Google Tag Manager + Google Analytics 4 con Consent Mode y aviso de aceptar/rechazar (decisión del 16/12/2026); la analítica propia sin cookies de siete eventos se mantiene. |
 | G6 | Banner de cookies | Solo si finalmente se usa alguna cookie no esencial. Si se usa: rechazar tan accesible y visible como aceptar, según la guía de la AEPD. Nada se carga antes del consentimiento. |
 | G7 | Eventos | Envío de formulario, clic en cada CTA con su posición, descarga del dossier, profundidad de scroll por acto, interacción con la serie de mapas y con el simulador, clics en `tel:` y `mailto:`. |
 | G8 | Sin renderizado en servidor | La SPA no renderiza sin JavaScript. Se acepta en v1 y se registra en deuda; el prerenderizado es la mitigación futura. |

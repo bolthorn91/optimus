@@ -11,6 +11,7 @@ import { LEGAL_DOCUMENTS, pendingFieldsOf } from '@/content/legal/catalog';
 import { FINANCIAL_DISCLAIMER_LONG } from '@/content/legal/notice';
 import { ARGENTINA_TRANSFER } from '@/content/legal/privacy';
 import { resetAnalytics, setAnalyticsSink } from '@/lib/analytics';
+import { CONSENT_STORAGE_KEY } from '@/lib/consent';
 import { DETAIL_COPY } from '@/pages/detailCopy';
 import { HERO } from '@/scenes/00-hero/content';
 import { ACT1 } from '@/scenes/01-escenario-europeo/content';
@@ -49,6 +50,7 @@ describe('páginas legales, SEO y analítica', () => {
     window.history.pushState({}, '', '/');
     document.querySelector('link[rel="canonical"]')?.remove();
     document.querySelector('script[data-org-schema]')?.remove();
+    window.localStorage.clear();
     resetAnalytics();
   });
 
@@ -124,11 +126,15 @@ describe('páginas legales, SEO y analítica', () => {
     }
   });
 
-  it('SEO-05 · no hay banner de cookies porque no hay cookies no esenciales', () => {
-    const { container } = render(<App />);
+  it('SEO-05 · el aviso de cookies permite aceptar y rechazar', () => {
+    const { container, unmount } = render(<App />);
+    expect(container.querySelector('[data-cookie-banner]')).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Aceptar' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Rechazar' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Rechazar' }));
     expect(container.querySelector('[data-cookie-banner]')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Aceptar' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Rechazar' })).toBeNull();
+    expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe('rejected');
+    unmount();
   });
 
   it('SEO-06 · la carga inicial no instala cookies no esenciales', () => {

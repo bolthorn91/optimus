@@ -61,6 +61,18 @@ describe('analítica cookieless', () => {
     expect(beacon).toHaveBeenCalledWith('https://collect.example.test/e', expect.any(String));
   });
 
+  it('empuja los eventos a dataLayer para GTM', () => {
+    window.dataLayer = [];
+    vi.stubEnv('VITE_ANALYTICS_ENDPOINT', '');
+    resetAnalytics();
+    trackEvent('cta_click', { href: '/contacto', position: 'header' });
+    expect(window.dataLayer).toContainEqual({
+      event: 'cta_click',
+      href: '/contacto',
+      position: 'header',
+    });
+  });
+
   it('clasifica clics de CTA, dossier y contacto', () => {
     expect(eventFromClick('/dossier.pdf', none)?.name).toBe('dossier_download');
     expect(eventFromClick('mailto:pendiente@example.test', none)?.name).toBe('contact_link');

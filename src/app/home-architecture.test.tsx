@@ -72,9 +72,14 @@ describe('arquitectura comercial', () => {
       expect(container.textContent).toContain('ONE');
       expect(container.textContent).toContain('Entre Pinares');
       expect(container.textContent).toContain('Edificio M. Paz');
-      expect(container.querySelectorAll('[data-project-status="coming-soon"]')).toHaveLength(4);
+      expect(container.querySelectorAll('[data-project-status="coming-soon"]')).toHaveLength(3);
+      expect(container.querySelector('[data-project="anelo"]')).toHaveAttribute(
+        'data-project-status',
+        'open',
+      );
       expect(container.querySelectorAll('.project-card__image--color')).toHaveLength(0);
       expect(container.textContent).toContain('Próximamente');
+      expect(container.querySelector('a[href="/proyectos/anelo"]')).not.toBeNull();
       expect(container.querySelector('a[href="/proyectos/one"]')).not.toBeNull();
     },
   );

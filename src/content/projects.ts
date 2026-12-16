@@ -32,11 +32,10 @@ export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
 };
 
 /**
- * Pausa temporal pedida por el cliente el 25/11/2026: la cartera de promociones no se publica
- * mientras se mantiene la conversación con sus posibles colaboradores. El contenido sigue aquí
- * para volver a activarlo sin reconstruirlo.
+ * Cartera reactivada el 16/12/2026 tras la pausa del 25/11/2026. Solo se abre la promoción
+ * con documentación en el Drive (Añelo / ÁLAMOS); el resto sigue como próxima apertura.
  */
-export const PROJECTS_PUBLISHED = false as boolean;
+export const PROJECTS_PUBLISHED = true as boolean;
 
 /**
  * Fichas de las promociones del dossier CARBAJAL.001. Los textos y los datos técnicos salen del
@@ -47,7 +46,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: 'anelo',
     name: 'Añelo',
-    status: 'coming-soon',
+    status: 'open',
     vehicle: 'development',
     assetType: 'Habitacional y servicios',
     location: 'Añelo, Neuquén',

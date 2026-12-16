@@ -1,0 +1,209 @@
+.investment-detail {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.investment-detail__header {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.investment-detail__eyebrow,
+.investment-detail__source {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.investment-detail__eyebrow {
+  color: var(--accent);
+}
+
+.investment-detail__source {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.investment-detail__kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-l);
+  margin: 0;
+}
+
+.investment-detail__kpi {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-block: var(--space-s);
+  border-block-start: 1px solid var(--rule);
+}
+
+.investment-detail__kpi dt {
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.investment-detail__kpi dd {
+  display: grid;
+  gap: var(--space-3xs);
+  margin: 0;
+}
+
+.investment-detail__value {
+  color: var(--ink-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.investment-detail__kpi[data-investment-status='pending'] .investment-detail__value {
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+
+.investment-detail__status {
+  justify-self: start;
+  padding: 0.08rem 0.4rem;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.investment-detail__note {
+  color: var(--ink-muted);
+  font-size: var(--text-note);
+  line-height: 1.5;
+}
+
+.investment-detail__block {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.investment-detail__block h3 {
+  margin: 0;
+  padding-block-end: var(--space-2xs);
+  border-block-end: 1px solid var(--rule);
+  color: var(--ink-strong);
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 500;
+}
+
+.investment-detail__table-wrap {
+  overflow-x: auto;
+}
+
+.investment-detail__units {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-note);
+}
+
+.investment-detail__units th,
+.investment-detail__units td {
+  padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
+  border-block-end: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.investment-detail__units thead th {
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.investment-detail__units tbody th {
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.investment-detail__units td {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.investment-detail__footnote,
+.investment-detail__disclaimer {
+  max-inline-size: var(--measure);
+  color: var(--ink-muted);
+  font-size: var(--text-note);
+  line-height: 1.6;
+}
+
+.investment-detail__stages,
+.investment-detail__documents {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.investment-detail__stages li,
+.investment-detail__documents li {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-block: var(--space-2xs);
+  border-block-end: 1px solid var(--rule);
+  font-size: var(--text-note);
+}
+
+.investment-detail__stages li {
+  grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-s);
+}
+
+.investment-detail__stage-name {
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.investment-detail__stage-status,
+.investment-detail__availability {
+  color: var(--ink-muted);
+}
+
+.investment-detail__documents li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-s);
+}
+
+.investment-detail__disclaimer {
+  padding-inline-start: var(--space-s);
+  border-inline-start: 2px solid var(--accent);
+}
+
+.investment-detail__sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .investment-detail__kpis,
+  .investment-detail__stages li,
+  .investment-detail__documents li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .investment-detail__stages li,
+  .investment-detail__documents li {
+    gap: var(--space-3xs);
+  }
+}

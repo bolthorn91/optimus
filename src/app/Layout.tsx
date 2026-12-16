@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 
+import { ConsentBanner } from '@/app/ConsentBanner';
 import { DocumentHead } from '@/app/DocumentHead';
 import { MOBILE_COPY } from '@/app/mobileCopy';
 import { MobileNav } from '@/app/MobileNav';
@@ -191,6 +192,7 @@ export function Layout() {
         </div>
       </footer>
       <MobileNav ctaTo={contactTo} items={PRIMARY_NAV} onClose={closeMenu} open={menuOpen} />
+      <ConsentBanner />
     </>
   );
 }

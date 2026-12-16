@@ -29,7 +29,14 @@ export interface ClickAttrs {
   position: string | null;
 }
 
+function pushToDataLayer(name: AnalyticsEvent, payload?: AnalyticsPayload): void {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer ?? [];
+  window.dataLayer.push({ event: name, ...(payload ?? {}) });
+}
+
 function defaultSink(name: AnalyticsEvent, payload?: AnalyticsPayload): void {
+  pushToDataLayer(name, payload);
   const endpoint = readEnv('VITE_ANALYTICS_ENDPOINT');
   if (endpoint === undefined) return;
   const body = JSON.stringify({ name, payload });

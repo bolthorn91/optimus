@@ -16,9 +16,9 @@ npm run build
 npm run build:budget
 ```
 
-Estado de referencia de esta tanda: 62 ficheros de test / 577 tests (574 pasan y 3 quedan
-omitidos mientras la cartera está en pausa), build ~6–8 s, 215,1 KB de primera carga (tope 250)
-y 252,7 KB de escena WebGL (tope 400).
+Estado de referencia de esta tanda: 64 ficheros de test / 582 tests (todos pasan), build ~10 s,
+216,1 KB de primera carga (tope 250) y 252,7 KB de escena WebGL (tope 400). Sitemap: 20 URLs con
+la cartera reactivada.
 
 ## 2. Variables de build
 
@@ -31,7 +31,7 @@ exige volver a desplegar con la caché de build limpia. `.env.example` es la ref
 | `VITE_EMAILJS_SERVICE_ID` | Sí para el formulario | Servicio de EmailJS. |
 | `VITE_EMAILJS_TEMPLATE_ID` | Sí para el formulario | Plantilla de EmailJS. |
 | `VITE_EMAILJS_PUBLIC_KEY` | Sí para el formulario | Clave pública de EmailJS. |
-| `VITE_ANALYTICS_ENDPOINT` | No | Colector cookieless de eventos. Sin valor no se mide. |
+| `VITE_ANALYTICS_ENDPOINT` | No | Colector cookieless de eventos. Sin valor no se envía al colector propio; GTM (`GTM-W9XRL4ZB`) se carga siempre desde `index.html` con Consent Mode. |
 
 Si faltan las tres de EmailJS, el formulario muestra su estado «no configurado»; no envía.
 
@@ -63,8 +63,8 @@ Si faltan las tres de EmailJS, el formulario muestra su estado «no configurado�
 
 - `/` y `/nuestra-estrategia` responden 200.
 - Una ruta inexistente sirve la SPA (HTTP 200 y la página 404 del cliente).
-- `/sitemap.xml` existe y contiene **15 URLs** mientras la cartera está en pausa (**20** al
-  restaurarla; las 3 legales en `noindex` quedan fuera).
+- `/sitemap.xml` existe y contiene **20 URLs** con la cartera reactivada (**15** si se vuelve a
+  `PROJECTS_PUBLISHED = false`; las 3 legales en `noindex` quedan fuera).
 - `/contacto` muestra el formulario completo y conserva el escenario del simulador cuando se llega desde su CTA.
 - `/robots.txt` permite el rastreo y referencia el sitemap.
 - El formulario entrega el correo con todos los campos de la plantilla.

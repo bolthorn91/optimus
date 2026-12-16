@@ -54,7 +54,8 @@ Bloqueos y decisiones editoriales que el cliente aún no ha cerrado (perfil §7 
 | B-05 | Datos registrales de la sociedad española y de la argentina. Sin ellos las tres páginas legales quedan con marcadores y `noindex` | doc 06 §12.2, doc 07 §12.2 | abierto |
 | B-06 | Retrato profesional de Carlos Carbajal: recibido y publicado en `/nosotros` | doc 06 | cerrado |
 | B-07 | Perfiles sociales: Instagram y YouTube publicados en el footer y en el schema. No hay TikTok, Facebook ni LinkedIn | doc 06 | cerrado |
-| PROY-01 | Condiciones económicas de las promociones (inversión inicial, retorno estimado y plazo). Nombre, ubicación, tipo, descripción, datos técnicos e imágenes ya están publicados; el PDF no incluye las condiciones y se comparten en la sesión privada | doc 00 · home · `/proyectos` | abierto |
+| PROY-01 | Condiciones económicas de las promociones (inversión total, capital pendiente, retorno y plazo). Nombre, ubicación, tipo, descripción, datos técnicos e imágenes ya están publicados. La propuesta de ÁLAMOS (Drive, 04/12/2026) aporta precios de lista y renta estimada de 9 unidades; faltan inversión total, capital pendiente y plazo, y las cifras están pendientes de confirmación. El detalle va tras `INVESTMENT_DETAILS_ENABLED = false` | doc 00 · home · `/proyectos` | parcial |
+| PROY-02 | Promociones sin documentación en Drive: ONE, Entre Pinares y Edificio M. Paz siguen como «Próximamente». La carpeta `anelo` tiene `misc`, `contratos`, `planos` y `obra` vacías | Drive · `/proyectos` | abierto |
 | E-02 | Redacción correcta de la frase incompleta en la conclusión del acto III. Se reproduce literal por I1; falta una conjunción o un verbo | doc 03 §12.3 | abierto |
 | E-05 | Importe mínimo de inversión, o explicación de cómo se determina | doc 05, doc 06 | abierto |
 | E-07 | Decisión sobre el apartado de modificación climática: se reproduce literal por I1. Cliente: mantener con fuente, reformular o suprimir | doc 02 §12.3 | abierto |
