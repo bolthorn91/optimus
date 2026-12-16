@@ -57,11 +57,11 @@ function upsertJsonLd(json: unknown): void {
 }
 
 export function DocumentHead() {
-  const { pathname, search, hash } = useLocation();
+  const { pathname, search } = useLocation();
 
   useLayoutEffect(() => {
     const home = homeRoute();
-    const preview = isPreviewRequested(hash, search);
+    const preview = isPreviewRequested(search);
     const known =
       routeByPath(pathname) ??
       (pathname === '/recorrido'
@@ -89,7 +89,7 @@ export function DocumentHead() {
     upsertPropertyMeta('og:type', 'website');
     upsertNamedMeta('twitter:image', meta.ogImage);
     upsertJsonLd(organizationSchema(siteUrl()));
-  }, [pathname, search, hash]);
+  }, [pathname, search]);
 
   return null;
 }

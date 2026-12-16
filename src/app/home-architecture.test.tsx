@@ -1,10 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { App } from '@/app/App';
 import { INVESTMENT_DETAILS_ENABLED } from '@/content/investments';
 import { PROJECTS_PUBLISHED } from '@/content/projects';
-import { INVESTMENT_PREVIEW_STORAGE_KEY } from '@/lib/investmentPreview';
 import { expectNoBlockingAxeViolations } from '@/test/axe';
 
 function renderAt(path: string) {
@@ -15,7 +14,7 @@ function renderAt(path: string) {
 describe('arquitectura comercial', () => {
   afterEach(() => {
     window.history.pushState({}, '', '/');
-    window.sessionStorage.clear();
+    vi.unstubAllEnvs();
   });
 
   it('la home deja el dossier fuera y conduce a la reserva', () => {
@@ -66,25 +65,31 @@ describe('arquitectura comercial', () => {
   });
 
   it.skipIf(INVESTMENT_DETAILS_ENABLED)(
-    'la ficha económica solo se abre con la sesión de vista previa y se puede cerrar',
+    'la ficha económica solo se abre con el token de la URL y se puede cerrar',
     () => {
       const publicRender = renderAt('/proyectos/anelo');
       expect(publicRender.container.querySelector('[data-investment-detail]')).toBeNull();
       publicRender.unmount();
 
-      window.sessionStorage.setItem(INVESTMENT_PREVIEW_STORAGE_KEY, '1');
-      const previewRender = renderAt('/proyectos/anelo');
+      vi.stubEnv('VITE_PREVIEW_TOKEN', 'token-de-prueba');
+      const previewRender = renderAt('/proyectos/anelo?preview=token-de-prueba');
       expect(previewRender.container.querySelector('[data-investment-detail]')).not.toBeNull();
       expect(screen.getByText('Vista previa · no pública')).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole('button', { name: 'Salir de la vista previa' }));
       expect(previewRender.container.querySelector('[data-investment-detail]')).toBeNull();
-      expect(window.sessionStorage.getItem(INVESTMENT_PREVIEW_STORAGE_KEY)).toBeNull();
+      expect(window.location.search).toBe('');
     },
   );
 
+  it('no muestra la ficha económica con un token incorrecto', () => {
+    vi.stubEnv('VITE_PREVIEW_TOKEN', 'token-de-prueba');
+    const { container } = renderAt('/proyectos/anelo?preview=token-incorrecto');
+    expect(container.querySelector('[data-investment-detail]')).toBeNull();
+  });
+
   it('marca noindex las URLs con token de vista previa', () => {
-    renderAt('/proyectos/anelo#preview=token-de-prueba');
+    renderAt('/proyectos/anelo?preview=token-de-prueba');
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex, nofollow',

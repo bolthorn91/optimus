@@ -70,29 +70,27 @@ dormitorios). Es una expectativa, no una garantía; no se publica como rentabili
 Hasta que lleguen esos datos, la ficha muestra «Dato pendiente» en los campos afectados y no
 inventa ninguna cifra.
 
-## Vista previa privada por token
+## Vista previa por token en el entorno
 
-La ficha sigue oculta al público (`INVESTMENT_DETAILS_ENABLED = false`). Para revisarla sin
-publicarla, el equipo puede abrir la ficha con un token en la URL:
+La ficha sigue oculta al público (`INVESTMENT_DETAILS_ENABLED = false`). El equipo puede verla
+pasando explícitamente el token en la URL:
 
 ```text
-/proyectos/anelo#preview=<token>
+/proyectos/anelo?preview=<token>
 ```
 
-- El repositorio solo guarda el SHA-256 del token en
-  `INVESTMENT_PREVIEW_TOKEN_SHA256` (`src/lib/investmentPreview.ts`); el token en claro se
-  comparte por un canal privado y no se versiona. También se acepta `?preview=<token>`, pero se
-  recomienda el hash porque no viaja al servidor.
-- Al validar el token, la vista previa se recuerda en `sessionStorage` durante esa pestaña; así
-  se puede navegar por las anclas (`#inversion`, etc.) sin perderla. Al cerrar la pestaña se
-  desactiva.
-- El aviso «Vista previa · no pública» permite pulsar **Salir de la vista previa**: borra la
-  sesión y quita el token de la URL.
+- El token se configura en la variable de entorno `VITE_PREVIEW_TOKEN`; el repositorio solo
+  incluye la clave vacía en `.env.example`. En local se pone en `.env` (ignorado por git); en
+  Render, en las variables de entorno del servicio.
+- La URL `?preview=<token>` es el único interruptor: si se quita el parámetro o se pulsa
+  **Salir de la vista previa**, la sección se oculta. No se guarda en `sessionStorage` ni en
+  cookies.
 - Las URLs con `preview` se marcan `noindex, nofollow`.
-- Para **rotar o desactivar** el acceso global: generar un token nuevo, sustituir el hash en
-  `INVESTMENT_PREVIEW_TOKEN_SHA256` y desplegar; para desactivarlo del todo, dejar la constante
-  vacía (`''`) o poner `INVESTMENT_DETAILS_ENABLED = true` cuando la ficha sea pública.
-- **Límite:** es una comprobación de cliente sobre un sitio estático. El token no está en el
-  bundle, pero quien tenga el enlace puede abrirlo; sirve para previsualización y para no
-  indexar, no como autenticación fuerte.
+- Para **rotar o desactivar** el acceso: cambiar `VITE_PREVIEW_TOKEN` en el entorno y volver a
+  desplegar; si se deja vacío, no hay vista previa. Cuando la ficha sea pública, se pone
+  `INVESTMENT_DETAILS_ENABLED = true`.
+- **Límite:** es una comprobación de cliente sobre un sitio estático. Al ser `VITE_*`, el token
+  y los datos de la ficha viajan en el bundle: sirve para ocultar la feature al visitante normal
+  y evitar indexación, no como autenticación fuerte. Para confidencialidad real hace falta
+  backend/autenticación o un despliegue de preview separado.
 

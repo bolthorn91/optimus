@@ -16,10 +16,10 @@ npm run build
 npm run build:budget
 ```
 
-Estado de referencia de esta tanda: 65 ficheros de test / 587 tests (todos pasan), build ~9 s,
-218,2 KB de primera carga (tope 250) y 252,7 KB de escena WebGL (tope 400). Sitemap: 20 URLs con
-la cartera reactivada. La vista previa privada del detalle de inversión se valida con
-`#preview=<token>` (hash SHA-256 en `src/lib/investmentPreview.ts`).
+Estado de referencia de esta tanda: 65 ficheros de test / 588 tests (todos pasan), build ~9 s,
+217,9 KB de primera carga (tope 250) y 252,7 KB de escena WebGL (tope 400). Sitemap: 20 URLs con
+la cartera reactivada. La vista previa del detalle de inversión se valida con `?preview=<token>`
+contra `VITE_PREVIEW_TOKEN` (variable de entorno, vacía en `.env.example`).
 
 ## 2. Variables de build
 
@@ -33,6 +33,7 @@ exige volver a desplegar con la caché de build limpia. `.env.example` es la ref
 | `VITE_EMAILJS_TEMPLATE_ID` | Sí para el formulario | Plantilla de EmailJS. |
 | `VITE_EMAILJS_PUBLIC_KEY` | Sí para el formulario | Clave pública de EmailJS. |
 | `VITE_ANALYTICS_ENDPOINT` | No | Colector cookieless de eventos. Sin valor no se envía al colector propio; GTM (`GTM-W9XRL4ZB`) se carga siempre desde `index.html` con Consent Mode. |
+| `VITE_PREVIEW_TOKEN` | No | Token para ver features no públicas en la URL (`?preview=<token>`). Vacío = sin vista previa. Se configura en el entorno y no se versiona. |
 
 Si faltan las tres de EmailJS, el formulario muestra su estado «no configurado»; no envía.
 
@@ -63,7 +64,7 @@ Si faltan las tres de EmailJS, el formulario muestra su estado «no configurado�
 ## 4. Comprobación post-deploy
 
 - `/` y `/nuestra-estrategia` responden 200.
-- `/proyectos/anelo` no muestra la ficha económica sin token; con `#preview=<token>` aparece el
+- `/proyectos/anelo` no muestra la ficha económica sin token; con `?preview=<token>` aparece el
   aviso de vista previa y la sección. La URL con `preview` responde con `noindex, nofollow`.
 - Una ruta inexistente sirve la SPA (HTTP 200 y la página 404 del cliente).
 - `/sitemap.xml` existe y contiene **20 URLs** con la cartera reactivada (**15** si se vuelve a

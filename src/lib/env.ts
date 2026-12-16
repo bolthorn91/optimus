@@ -9,6 +9,7 @@ export const ENV_KEYS = [
   'VITE_EMAILJS_PUBLIC_KEY',
   'VITE_SITE_URL',
   'VITE_ANALYTICS_ENDPOINT',
+  'VITE_PREVIEW_TOKEN',
 ] as const;
 
 export type EnvKey = (typeof ENV_KEYS)[number];

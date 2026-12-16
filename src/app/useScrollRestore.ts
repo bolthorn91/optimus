@@ -21,7 +21,7 @@ export function useScrollRestore(pathname: string, hash: string): void {
     const command = decideScroll({
       prevPath: prevPathRef.current,
       nextPath: pathname,
-      nextHash: hash.startsWith('#preview=') ? '' : hash,
+      nextHash: hash,
     });
     prevPathRef.current = pathname;
 
