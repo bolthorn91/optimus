@@ -15,7 +15,6 @@ const complete: EnvSource = {
   VITE_EMAILJS_PUBLIC_KEY: 'key_x',
   VITE_SITE_URL: 'https://example.test',
   VITE_ANALYTICS_ENDPOINT: 'https://collect.example.test/e',
-  VITE_PREVIEW_TOKEN: 'preview_x',
 };
 
 describe('lectura de variables de entorno', () => {

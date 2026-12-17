@@ -1,11 +1,8 @@
-import { readEnv } from '@/lib/env';
-
 /**
  * Vista previa de features todavía no públicas.
  *
- * El token se configura en `VITE_PREVIEW_TOKEN` y se pasa explícitamente en la URL como
- * `?preview=<token>`. Al ser una variable VITE_* viaja en el bundle: sirve para ocultar la
- * feature al visitante normal, no como secreto criptográfico.
+ * No hay token guardado en el repositorio ni en el entorno: la vista previa se activa con la
+ * presencia de `?preview=<valor>` en la URL. Es un interruptor de URL, no autenticación.
  */
 export function readPreviewToken(search = ''): string | null {
   const token = new URLSearchParams(search).get('preview');
@@ -16,16 +13,4 @@ export function readPreviewToken(search = ''): string | null {
 
 export function isPreviewRequested(search = ''): boolean {
   return new URLSearchParams(search).has('preview');
-}
-
-export function configuredPreviewToken(): string | undefined {
-  return readEnv('VITE_PREVIEW_TOKEN');
-}
-
-export function isValidPreviewToken(
-  token: string | null,
-  expected = configuredPreviewToken(),
-): boolean {
-  if (token === null || expected === undefined || expected.length === 0) return false;
-  return token === expected;
 }

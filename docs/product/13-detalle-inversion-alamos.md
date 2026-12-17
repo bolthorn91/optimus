@@ -70,27 +70,24 @@ dormitorios). Es una expectativa, no una garantía; no se publica como rentabili
 Hasta que lleguen esos datos, la ficha muestra «Dato pendiente» en los campos afectados y no
 inventa ninguna cifra.
 
-## Vista previa por token en el entorno
+## Vista previa por URL
 
 La ficha sigue oculta al público (`INVESTMENT_DETAILS_ENABLED = false`). El equipo puede verla
-pasando explícitamente el token en la URL:
+pasando `?preview=<valor>` en la URL:
 
 ```text
-/proyectos/anelo?preview=<token>
+/proyectos/anelo?preview=<valor>
 ```
 
-- El token se configura en la variable de entorno `VITE_PREVIEW_TOKEN`; el repositorio solo
-  incluye la clave vacía en `.env.example`. En local se pone en `.env` (ignorado por git); en
-  Render, en las variables de entorno del servicio.
-- La URL `?preview=<token>` es el único interruptor: si se quita el parámetro o se pulsa
-  **Salir de la vista previa**, la sección se oculta. No se guarda en `sessionStorage` ni en
-  cookies.
+- No hay token guardado en el repositorio ni en `.env`: la vista previa se activa mientras el
+  parámetro `preview` esté presente y no vacío. Cualquier valor sirve; por ejemplo
+  `?preview=equipo`.
+- Si se quita el parámetro o se pulsa **Salir de la vista previa**, la sección se oculta. No se
+  guarda en `sessionStorage` ni en cookies.
 - Las URLs con `preview` se marcan `noindex, nofollow`.
-- Para **rotar o desactivar** el acceso: cambiar `VITE_PREVIEW_TOKEN` en el entorno y volver a
-  desplegar; si se deja vacío, no hay vista previa. Cuando la ficha sea pública, se pone
-  `INVESTMENT_DETAILS_ENABLED = true`.
-- **Límite:** es una comprobación de cliente sobre un sitio estático. Al ser `VITE_*`, el token
-  y los datos de la ficha viajan en el bundle: sirve para ocultar la feature al visitante normal
-  y evitar indexación, no como autenticación fuerte. Para confidencialidad real hace falta
-  backend/autenticación o un despliegue de preview separado.
+- Para desactivar la vista previa en un equipo basta con no compartir la URL con el parámetro;
+  cuando la ficha sea pública, se pone `INVESTMENT_DETAILS_ENABLED = true`.
+- **Límite:** la presencia del parámetro es un interruptor de URL, no autenticación. Cualquiera
+  que añada `?preview=1` verá la sección y los datos también viajan en el bundle. Para
+  confidencialidad real hace falta backend/autenticación o un despliegue de preview separado.
 
