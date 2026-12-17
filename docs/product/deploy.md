@@ -17,9 +17,9 @@ npm run build:budget
 ```
 
 Estado de referencia de esta tanda: 65 ficheros de test / 588 tests (todos pasan), build ~9 s,
-217,9 KB de primera carga (tope 250) y 252,7 KB de escena WebGL (tope 400). Sitemap: 20 URLs con
+218,3 KB de primera carga (tope 250) y 252,7 KB de escena WebGL (tope 400). Sitemap: 20 URLs con
 la cartera reactivada. La vista previa del detalle de inversión se activa pasando
-`?preview=<token>` en la URL, con el token copiado de `VITE_PREVIEW_TOKEN`.
+`?preview=<token>` en la URL, con el token firmado copiado de `PREVIEW_TOKEN` en `.env`.
 
 ## 2. Variables de build
 
@@ -33,7 +33,6 @@ exige volver a desplegar con la caché de build limpia. `.env.example` es la ref
 | `VITE_EMAILJS_TEMPLATE_ID` | Sí para el formulario | Plantilla de EmailJS. |
 | `VITE_EMAILJS_PUBLIC_KEY` | Sí para el formulario | Clave pública de EmailJS. |
 | `VITE_ANALYTICS_ENDPOINT` | No | Colector cookieless de eventos. Sin valor no se envía al colector propio; GTM (`GTM-W9XRL4ZB`) se carga siempre desde `index.html` con Consent Mode. |
-| `VITE_PREVIEW_TOKEN` | No | Token para copiar y pegar en la URL (`?preview=<token>`). No activa la vista previa por sí solo. Vacío = sin vista previa. |
 
 Si faltan las tres de EmailJS, el formulario muestra su estado «no configurado»; no envía.
 

@@ -73,24 +73,26 @@ inventa ninguna cifra.
 ## Vista previa por token en la URL
 
 La ficha sigue oculta al público (`INVESTMENT_DETAILS_ENABLED = false`). El equipo copia el
-token de `VITE_PREVIEW_TOKEN` y lo pega en la URL:
+token de `PREVIEW_TOKEN` en `.env` y lo pega en la URL:
 
 ```text
 /proyectos/anelo?preview=<token>
 ```
 
-- `VITE_PREVIEW_TOKEN` se configura en el entorno (`.env` local ignorado por git, o variables de
-  Render); `.env.example` solo incluye la clave vacía. No hay ningún token ni hash versionado.
-- El token del entorno **no activa nada por sí solo**: solo se muestra la sección si la URL lleva
-  `?preview=` con un valor que coincida exactamente con `VITE_PREVIEW_TOKEN`.
-- Si se quita el parámetro o se pulsa **Salir de la vista previa**, la sección se oculta. No se
-  guarda en `sessionStorage` ni en cookies.
+- `PREVIEW_TOKEN` está en `.env` local (ignorado por git); `.env.example` solo incluye la clave
+  vacía. La aplicación **no lo lee del entorno**: solo usa el valor de `?preview=` de la URL.
+- El token es un valor firmado (ECDSA P-256) con el formato `opv1.<payload>.<firma>`. En el
+  repositorio solo está la clave pública que verifica la firma; el token y la clave privada no se
+  versionan. Por eso la vista previa funciona en cualquier despliegue sin configurar variables
+  de entorno en Render.
+- Si se quita el parámetro, se borra la URL o se pulsa **Salir de la vista previa**, la sección se
+  oculta. No se guarda en `sessionStorage` ni en cookies.
 - Las URLs con `preview` se marcan `noindex, nofollow`.
-- Para **rotar o desactivar** el acceso: cambiar `VITE_PREVIEW_TOKEN` en el entorno y volver a
-  desplegar; si se deja vacío, ninguna URL abre la vista previa. Cuando la ficha sea pública, se
-  pone `INVESTMENT_DETAILS_ENABLED = true`.
-- **Límite:** es una comprobación de cliente sobre un sitio estático. Al ser `VITE_*`, el token
-  y los datos de la ficha viajan en el bundle: sirve para ocultar la feature al visitante normal
-  y evitar indexación, no como autenticación fuerte. Para confidencialidad real hace falta
-  backend/autenticación o un despliegue de preview separado.
+- Para **rotar o desactivar** el acceso: generar un token firmado nuevo (nueva clave si se quiere
+  invalidar el anterior) y actualizar `PREVIEW_TOKEN`; cuando la ficha sea pública, se pone
+  `INVESTMENT_DETAILS_ENABLED = true`.
+- **Límite:** es una comprobación de cliente sobre un sitio estático. La firma impide inventarse
+  un token, pero los datos de la ficha viajan en el bundle: sirve para ocultar la feature al
+  visitante normal y evitar indexación, no como autenticación fuerte. Para confidencialidad real
+  hace falta backend/autenticación o un despliegue de preview separado.
 

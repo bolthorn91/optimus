@@ -19,8 +19,6 @@ services:
         sync: false
       - key: VITE_ANALYTICS_ENDPOINT
         sync: false
-      - key: VITE_PREVIEW_TOKEN
-        sync: false
 
     headers:
       - path: /*

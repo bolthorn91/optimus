@@ -1,10 +1,21 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { App } from '@/app/App';
 import { INVESTMENT_DETAILS_ENABLED } from '@/content/investments';
 import { PROJECTS_PUBLISHED } from '@/content/projects';
 import { expectNoBlockingAxeViolations } from '@/test/axe';
+
+vi.mock('@/lib/investmentPreview', () => ({
+  readPreviewToken: (search = '') => {
+    const token = new URLSearchParams(search).get('preview');
+    if (!token) return null;
+    const trimmed = token.trim();
+    return trimmed.length > 0 ? trimmed : null;
+  },
+  isPreviewRequested: (search = '') => new URLSearchParams(search).has('preview'),
+  isValidPreviewToken: (token: string | null) => Promise.resolve(token === 'token-de-prueba'),
+}));
 
 function renderAt(path: string) {
   window.history.pushState({}, '', path);
@@ -14,7 +25,6 @@ function renderAt(path: string) {
 describe('arquitectura comercial', () => {
   afterEach(() => {
     window.history.pushState({}, '', '/');
-    vi.unstubAllEnvs();
   });
 
   it('la home deja el dossier fuera y conduce a la reserva', () => {
@@ -66,24 +76,26 @@ describe('arquitectura comercial', () => {
 
   it.skipIf(INVESTMENT_DETAILS_ENABLED)(
     'la ficha económica solo se abre con el token correcto en la URL y se puede cerrar',
-    () => {
+    async () => {
       const publicRender = renderAt('/proyectos/anelo');
       expect(publicRender.container.querySelector('[data-investment-detail]')).toBeNull();
       publicRender.unmount();
 
-      vi.stubEnv('VITE_PREVIEW_TOKEN', 'token-de-prueba');
       const previewRender = renderAt('/proyectos/anelo?preview=token-de-prueba');
-      expect(previewRender.container.querySelector('[data-investment-detail]')).not.toBeNull();
+      await waitFor(() => {
+        expect(previewRender.container.querySelector('[data-investment-detail]')).not.toBeNull();
+      });
       expect(screen.getByText('Vista previa · no pública')).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole('button', { name: 'Salir de la vista previa' }));
-      expect(previewRender.container.querySelector('[data-investment-detail]')).toBeNull();
+      await waitFor(() => {
+        expect(previewRender.container.querySelector('[data-investment-detail]')).toBeNull();
+      });
       expect(window.location.search).toBe('');
     },
   );
 
   it('no muestra la ficha económica con un token incorrecto o vacío', () => {
-    vi.stubEnv('VITE_PREVIEW_TOKEN', 'token-de-prueba');
     const wrong = renderAt('/proyectos/anelo?preview=token-incorrecto');
     expect(wrong.container.querySelector('[data-investment-detail]')).toBeNull();
     wrong.unmount();
